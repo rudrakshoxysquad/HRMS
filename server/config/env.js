@@ -22,7 +22,9 @@ const env = {
   jwtRefreshExpiresIn: process.env.JWT_REFRESH_EXPIRES_IN || '7d',
   cookieSecure: process.env.COOKIE_SECURE === 'true',
   cookieSameSite: process.env.COOKIE_SAME_SITE || 'lax',
-  uploadDir: process.env.UPLOAD_DIR || path.resolve(__dirname, '../storage/uploads'),
+  uploadDir:
+    process.env.UPLOAD_DIR ||
+    (process.env.VERCEL ? '/tmp/hrms-uploads' : path.resolve(__dirname, '../storage/uploads')),
   maxFileSizeMb: Number(process.env.MAX_FILE_SIZE_MB) || 10,
   smtp: {
     host: process.env.SMTP_HOST || '',
