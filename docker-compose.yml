@@ -1,0 +1,40 @@
+services:
+  mongodb:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo_data:/data/db
+    ports:
+      - '27017:27017'
+
+  api:
+    build:
+      context: ./server
+    restart: unless-stopped
+    depends_on:
+      - mongodb
+    environment:
+      NODE_ENV: production
+      PORT: 5001
+      MONGODB_URI: mongodb://mongodb:27017/hrms_enterprise
+      USE_IN_MEMORY_DB: 'false'
+      CLIENT_URL: http://localhost
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:-change_me_in_production_64_chars}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-change_me_refresh_in_production_64_chars}
+    volumes:
+      - uploads_data:/app/storage/uploads
+    ports:
+      - '5001:5001'
+
+  web:
+    build:
+      context: ./client
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - '80:80'
+
+volumes:
+  mongo_data:
+  uploads_data:

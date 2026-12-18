@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Environment
+.env
+.env.local
+.env.production
+server/.env
+client/.env
+
+# Builds & caches
+client/dist/
+coverage/
+.vite/
+*.log
+npm-debug.log*
+
+# Runtime uploads & temp storage
+server/uploads/
+server/storage/
+*.tmp
+
+# OS & Editor
+.DS_Store
+.vscode/
+.idea/
